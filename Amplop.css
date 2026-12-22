@@ -1,0 +1,88 @@
+/* ===== Dasar ===== */
+:root { --emas: #ffd45a; --tinta: #2b241c; box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  background: #1a1208;
+  font: 1rem/1.8 Lora, Georgia, serif;
+  overflow: hidden;
+}
+
+/* ===== Latar ===== */
+#bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #3a2a10; }
+#bg img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 30%; transform: scale(1.04); }
+#tint { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#0006, #0000 40%, #0007); }
+
+/* ===== Amplop ===== */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.env {
+  position: relative;
+  width: min(88vw, 460px);
+  animation: apung 4.5s ease-in-out infinite;
+}
+
+.env img { width: 100%; display: block; filter: drop-shadow(0 18px 24px #000a); }
+
+.env b {
+  position: absolute;
+  top: 13%;
+  left: 0;
+  right: 0;
+  font: 600 clamp(1.6rem, 7vw, 2.3rem) Caveat, cursive;
+  color: var(--tinta);
+}
+
+.hint { font: 600 1.4rem Caveat, cursive; text-shadow: 0 2px 8px #000; animation: kedip 2s infinite; }
+
+/* ===== Tombol di atas segel merah ===== */
+#segel {
+  position: absolute;
+  left: 48.7%;   /* geser kalau kurang pas di segel */
+  top: 46%;
+  width: 19%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  animation: denyutSegel 2s infinite;
+}
+#segel:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* ===== Efek ===== */
+.percik {
+  position: fixed;
+  z-index: 8;
+  width: 8px;
+  height: 8px;
+  background: var(--emas);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--emas);
+  pointer-events: none;
+}
+
+.layar-pindah { position: fixed; inset: 0; z-index: 20; background: #1a1208; opacity: 0; pointer-events: none; }
+
+/* ===== Animasi ===== */
+@keyframes apung { 50% { translate: 0 -10px; } }
+@keyframes kedip { 50% { opacity: .45; } }
+@keyframes denyutSegel {
+  from { box-shadow: 0 0 0 0 #ffd45aaa; }
+  to   { box-shadow: 0 0 0 26px #ffd45a00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,171 @@
+:root {
+  --p: 0; /* progres gulir 0–1, diisi surat.js */
+  --kertas: #efe6d2;
+  --tinta: #2b241c;
+  --biru: #2f4a8a;
+  --zamrud: #3be58a;
+  --malam: #1a1208;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--malam);
+  color: var(--tinta);
+  font: 1.05rem/1.9 Lora, Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* latar */
+.latar { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.latar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 30%;
+  transform: scale(calc(1 + var(--p) * .12));
+  filter: brightness(calc(.95 - var(--p) * .5));
+}
+
+/* layar pembuka */
+.pembuka {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 24px 24px 8vh;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 12px #000;
+}
+h1 { font: 600 clamp(3rem, 12vw, 6rem)/1 Caveat, cursive; }
+.pembuka p::after { content: "↓"; display: block; animation: turun 1.6s infinite; }
+
+/* lembar surat */
+main { padding: 10vh 16px 30vh; display: grid; justify-items: center; gap: 22vh; }
+
+.surat {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px clamp(24px, 6vw, 56px) 48px;
+  background: radial-gradient(#fff6, #0000 75%), var(--kertas);
+  border-radius: 4px;
+  box-shadow: 0 30px 60px #000a;
+  opacity: 0;
+  transform: translateY(80px) rotate(-2deg);
+  transition: opacity .9s, transform .9s cubic-bezier(.2, .9, .3, 1);
+}
+.surat.tampil { opacity: 1; transform: none; }
+
+/* perangko dan cap: di baris sendiri, jadi tidak menimpa judul */
+.pos { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 8px; }
+.pos img { width: 66px; transform: rotate(4deg); }
+.cap {
+  width: 70px;
+  height: 70px;
+  margin-right: -14px;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 2px double #8e3b3b;
+  border-radius: 50%;
+  font-size: .62rem;
+  line-height: 1.2;
+  color: #8e3b3b;
+  opacity: .65;
+  transform: rotate(-14deg);
+}
+
+h2 { font: 600 2.4rem/1.2 Caveat, cursive; color: var(--biru); margin-bottom: 14px; }
+.surat p { margin-bottom: 14px; }
+dt { font: 600 1.4rem Caveat, cursive; color: #1f6f4a; }
+dd { margin-bottom: 12px; border-bottom: 1px solid #8b6b3d40; }
+.surat .ttd { margin: 20px 0 0; text-align: right; font: 600 2rem Caveat, cursive; color: var(--biru); }
+
+/* permata */
+#permata {
+  --glow: .2;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 72px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 0 calc(6px + var(--glow) * 24px) var(--zamrud));
+  transition: scale .2s;
+}
+#permata:hover { scale: 1.1; }
+#permata img { width: 100%; display: block; }
+
+/* ===== Pop-up permata ===== */
+dialog {
+  margin: auto;
+  width: min(94vw, 842px);
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 22px;
+  background: #2a1c08b8;
+  backdrop-filter: blur(8px);
+  color: #f3e9a6;
+  font: 500 clamp(.85rem, 2.5vw, .95rem)/1.55 Poppins, sans-serif;
+  text-align: center;
+}
+dialog::backdrop { background: #0004; }
+dialog[open] { animation: masuk .4s; }
+dialog img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 3px solid var(--zamrud); }
+dialog q { display: block; margin: 16px 0 8px; font: 600 1.7rem/1.4 Caveat, cursive; quotes: none; }
+dialog cite { display: block; color: #9ff0c6; margin-bottom: 16px; }
+dialog button { padding: 8px 24px; border: 1px solid #fff6; border-radius: 30px; background: none; color: #fff; font: inherit; cursor: pointer; }
+
+/* kelopak emas */
+.kelopak {
+  position: fixed;
+  width: 10px;
+  height: 14px;
+  background: #ffd45a;
+  border-radius: 80% 0;
+  pointer-events: none;
+  animation: naik 2.4s ease-out both;
+}
+
+@keyframes turun { 50% { transform: translateY(6px); } }
+@keyframes masuk { from { opacity: 0; scale: .8; } }
+@keyframes naik { to { opacity: 0; transform: translate(var(--x), -60vh) rotate(360deg); } }
+
+@media (max-width: 700px) {
+  #permata { width: 48px; right: 10px; bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .kelopak { display: none; }
+}
+
+.kembali {
+  justify-self: center;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: #F2C46A;
+    color: #3a2a10;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: background 0.2s;
+}
+.kembali:hover { background: #8e6102; color: #2b241c; }
+
+/* ===== Efek hover kertas surat ===== */
+.surat {
+  transition: opacity .9s, transform .9s cubic-bezier(.2, .9, .3, 1), box-shadow .35s;
+}
+
+.surat.tampil:hover,
+.surat.tampil:active {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 40px 70px #000c, 0 0 35px #ffd45a88;
+}

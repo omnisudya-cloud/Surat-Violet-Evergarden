@@ -1,0 +1,51 @@
+/* ===== Loading screen ===== */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 42%, #281908, #0d0905 75%);
+  animation: hilang .8s 3s forwards;
+}
+.loading img {
+  width: 92px;
+  animation: denyut 1.6s ease-in-out infinite;
+}
+.loading h2 {
+  margin: 34px 16px 14px;
+  font: 400 clamp(1.1rem, 5vw, 1.6rem) Cinzel, serif;
+  letter-spacing: .18em;
+  text-align: center;
+  color: #e8e29a;
+}
+.loading p {
+  margin: 0 0 16px;
+  font: 500 .85rem Poppins, sans-serif;
+  color: #b9ad7c;
+}
+.bar {
+  width: 260px;
+  height: 4px;
+  border-radius: 4px;
+  background: #fff2;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0c85a, #fff0a8);
+  animation: isi 2.8s ease-in-out both;
+}
+@keyframes denyut {
+  0%, 100% { filter: drop-shadow(0 0 18px #3be58a99); }
+  50% { filter: drop-shadow(0 0 45px #5dffa8); scale: 1.06; }
+}
+@keyframes isi { from { width: 0; } to { width: 100%; } }
+@keyframes hilang { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loading { display: none; }
+}
